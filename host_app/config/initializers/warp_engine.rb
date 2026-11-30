@@ -9,7 +9,6 @@ BUILDERS = {
   godot:      "#{REGISTRY}/godot-builder:#{IMAGES}",
   phaser:     "#{REGISTRY}/phaser-builder:#{IMAGES}",
   love:       "#{REGISTRY}/love-builder:#{IMAGES}",
-  bevy:       "#{REGISTRY}/bevy-builder:#{IMAGES}",
   c64:        "#{REGISTRY}/c64-builder:#{IMAGES}",
   plus4:      "#{REGISTRY}/plus4-builder:#{IMAGES}",
   ebitengine: "#{REGISTRY}/ebitengine-builder:#{IMAGES}",
@@ -23,7 +22,6 @@ BUILDERS = {
 
 WEB_SHELLS = {
   phaser:     "#{TOOLING_HOST}/build/phaser-tools/raw/branch/master/web/index.html",
-  bevy:       "#{TOOLING_HOST}/build/bevy-tools/raw/branch/master/web/index.html",
   ebitengine: "#{TOOLING_HOST}/build/ebitengine-tools/raw/branch/master/web/index.html"
 }.freeze
 
@@ -34,7 +32,6 @@ TOOLING = {
   c64:        { template: "build/c64-tools" },
   plus4:      { template: "build/plus4-build",      demo: "demos/plus4-demo" },
   godot:      { template: "build/godot-tools",      demo: "demos/pong" },
-  bevy:       { template: "build/bevy-tools",       demo: "demos/bevy-demo" },
   phaser:     { template: "build/phaser-tools",     demo: "demos/phaser-demo" },
   dos:        { template: "build/dos-tools" },
   electron:   { template: "build/electron-tools",   demo: "stores/we-desktop" },
@@ -92,7 +89,6 @@ Rails.application.config.to_prepare do
       platform :godot,      builder: BUILDERS[:godot]
       platform :phaser,     builder: BUILDERS[:phaser],     web_shell: WEB_SHELLS[:phaser]
       platform :love,       builder: BUILDERS[:love],       bundle_id_prefix: ENV.fetch("BUNDLE_ID_PREFIX", "org.example")
-      platform :bevy,       builder: BUILDERS[:bevy],       web_shell: WEB_SHELLS[:bevy]
       platform :c64,        builder: BUILDERS[:c64],        exporter: COMMODORE_PLAYER
       platform :plus4,      builder: BUILDERS[:plus4],      exporter: COMMODORE_PLAYER
       platform :ebitengine, builder: BUILDERS[:ebitengine], web_shell: WEB_SHELLS[:ebitengine]
