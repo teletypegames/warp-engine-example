@@ -67,7 +67,7 @@ Rails.application.config.to_prepare do
       public_openapi
     end
 
-    forks do
+    feed :forks, type: :forks do
       announce true
       accept_announcements true
       allow_private_engines ENV["FORKS_ALLOW_PRIVATE_ENGINES"] == "1"

@@ -135,7 +135,7 @@ The generated files live in `host_app/public/stores/` (not in git). The disk ima
 
 The host takes the `warp_engine` gem from the TTG gem registry
 (`https://git.teletypegames.org/api/packages/engines/rubygems`); `WARP_ENGINE_VERSION`
-in `.env` sets the requirement (default `~> 5.1`). To run the stack against an
+in `.env` sets the requirement (default `~> 9.14`). To run the stack against an
 engine checkout instead — while working on the engine itself:
 
 ```sh

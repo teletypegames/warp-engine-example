@@ -50,7 +50,7 @@ services:
       IMAGE_CONTAINER_PATH: /images
       GITEA_PORT: ${GITEA_PORT:-3000}
       WOODPECKER_PORT: ${WOODPECKER_PORT:-8000}
-      WARP_ENGINE_VERSION: ${WARP_ENGINE_VERSION:-~> 6.0}
+      WARP_ENGINE_VERSION: ${WARP_ENGINE_VERSION:-~> 9.14}
     depends_on:
       mysql:
         condition: service_healthy
