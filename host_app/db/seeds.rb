@@ -12,12 +12,12 @@ admin = AdminUser.find_or_create_by!(email: admin_email) do |user|
 end
 
 if (secret = ENV["UPDATE_SECRET"].presence)
-  WarpEngine::ApplicationToken.find_or_create_by!(token_digest: WarpEngine::ApplicationToken.digest(secret)) do |token|
+  WarpEngine::Access::ApplicationToken.find_or_create_by!(token_digest: WarpEngine::Access::ApplicationToken.digest(secret)) do |token|
     token.name = "UPDATE_SECRET (scripts, publish by hand)"
     token.token_prefix = secret.first(8)
     token.owner = admin
     token.unrestricted = true
-    token.scopes = [ WarpEngine::ApplicationToken::UPDATE_SCOPE, WarpEngine::ApplicationToken::UPLOAD_SCOPE ]
+    token.scopes = [ WarpEngine::Access::ApplicationToken::UPDATE_SCOPE, WarpEngine::Access::ApplicationToken::UPLOAD_SCOPE ]
   end
 end
 
@@ -75,10 +75,10 @@ def cover_image(game)
 end
 
 GAMES.each do |game|
-  next if WarpEngine::Software.exists?(name: game[:name])
+  next if WarpEngine::Catalog::Software.exists?(name: game[:name])
 
   base = "#{game[:name]}-#{game[:version]}"
-  directory = WarpEngine::ReleaseLayout.directory(game[:name], game[:version])
+  directory = WarpEngine::Catalog::ReleaseLayout.directory(game[:name], game[:version])
   folder = File.join(WarpEngine.config.file_container_path, directory)
   FileUtils.mkdir_p(folder)
   metadata = game.slice(:name, :title, :desc, :category).merge(author: "WarpEngine Example", license: "MIT")
@@ -86,15 +86,15 @@ GAMES.each do |game|
   write_zip(File.join(folder, "#{base}.html.zip"), "index.html" => game_html(game))
   write_zip(File.join(folder, "#{base}-win-x64.zip"), "README.txt" => "#{game[:title]} #{game[:version]} for Windows\n")
 
-  input = WarpEngine::PublishInputDto.new(platform: game[:platform], name: game[:name], version: game[:version])
-  release = WarpEngine::PublishService.new.publish(input)
+  input = WarpEngine::Publish::PublishInputDto.new(platform: game[:platform], name: game[:name], version: game[:version])
+  release = WarpEngine::Publish::PublishService.new.publish(input)
 
-  software = WarpEngine::Software.find_by!(name: game[:name])
+  software = WarpEngine::Catalog::Software.find_by!(name: game[:name])
   software.update!(status: "released", highlighted: game[:highlighted])
   software.software_images.create!(image: cover_image(game), is_default: true, position: 0)
 
   rand(3..12).times do |i|
-    WarpEngine::Download.create!(file_path: File.join(directory, "#{base}-win-x64.zip"), release: release,
+    WarpEngine::Catalog::Download.create!(file_path: File.join(directory, "#{base}-win-x64.zip"), release: release,
                                  ip_address: "192.0.2.#{i + 1}", user_agent: "seed")
   end
 

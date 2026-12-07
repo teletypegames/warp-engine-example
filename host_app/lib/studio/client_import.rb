@@ -23,7 +23,7 @@ module Studio
         end
         publish(name, version, item.dig("software", "platform"))
       end
-      ActiveRecord::Base.uncached { WarpEngine::Software.kept.find_by!(name: name).update!(status: "released") }
+      ActiveRecord::Base.uncached { WarpEngine::Catalog::Software.kept.find_by!(name: name).update!(status: "released") }
       version
     end
 
@@ -35,7 +35,7 @@ module Studio
     end
 
     def here?(name, version)
-      ActiveRecord::Base.uncached { WarpEngine::Software.kept.find_by(name: name)&.releases&.exists?(version: version) || false }
+      ActiveRecord::Base.uncached { WarpEngine::Catalog::Software.kept.find_by(name: name)&.releases&.exists?(version: version) || false }
     end
 
     def files(name, version, release)

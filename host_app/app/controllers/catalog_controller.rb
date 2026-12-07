@@ -22,6 +22,6 @@ class CatalogController < ApplicationController
   private
 
   def catalog
-    JSON.parse(WarpEngine::SoftwareService.new.index.to_json).fetch("softwares")
+    JSON.parse(WarpEngine::Catalog::SoftwareService.new.index.to_json).fetch("softwares")
   end
 end

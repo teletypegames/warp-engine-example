@@ -55,7 +55,7 @@ logo_urls =
     []
   end
 %w[batocera retroarch].each do |client|
-  WarpEngine::ClientConfig.for(client).update!(name: name, store_key: id, logo_urls: logo_urls)
+  WarpEngine::Clients::ConfigRepository.for_client(client).update!(name: name, store_key: id, logo_urls: logo_urls)
   step.call("#{client}: served by the catalog as #{name} (#{id})")
 end
 
