@@ -83,6 +83,19 @@ holding the one-line marker:
 platform: phaser
 ```
 
+The game's `we.metadata.json` (`name`, `title`, `author`, `desc`, `category`, `version`, …) may
+also hold `tags`: the named tags this catalog declares in
+`host_app/config/initializers/warp_engine.rb`, `origin` (`original` or `adaptation`) and
+`content` (`ai_generated`, `ai_assisted` or `handwritten`):
+
+```json
+"tags": { "origin": "original", "content": "ai_generated" }
+```
+
+A tag left out keeps its catalog value; one the catalog does not declare is only a warning at
+publish. A TIC-80 cart says the same in its Lua header: `-- tags: origin=original, content=ai_generated`.
+The seeded demo games carry `origin=original, content=ai_generated`.
+
 The builder images, the project templates and the web shells come from
 `git.teletypegames.org` — public, no login needed; `WARP_REGISTRY` and
 `WARP_TOOLING_HOST` point the example at your own copies. The images are

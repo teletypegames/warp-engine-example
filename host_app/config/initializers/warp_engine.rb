@@ -49,6 +49,17 @@ Rails.application.config.to_prepare do
 
     runtime :emulatorjs, version: "4.2.3"
 
+    tag :origin, label: "Origin", description: "Is the game an original idea or an adaptation of someone else's work?" do
+      value :original,   label: "Original idea", badge_label: "Original",   abbr: "ORIG"
+      value :adaptation, label: "Adaptation",    badge_label: "Adaptation", abbr: "ADPT"
+    end
+
+    tag :content, label: "Content", description: "Was the game's content written by AI, by hand, or a mix of both (AI-assisted)?" do
+      value :ai_generated, label: "AI-generated content", badge_label: "AI-generated", abbr: "AI",   badge: "ai"
+      value :ai_assisted,  label: "AI-assisted content",  badge_label: "AI-assisted",  abbr: "AI/H", badge: "ai"
+      value :handwritten,  label: "Handwritten content",  badge_label: "Handmade",     abbr: "HAND", badge: "hand"
+    end
+
 
     directory_http = ENV.fetch("DIRECTORY_HTTP_URL", "http://localhost:8090")
     directory_ftp = ENV.fetch("DIRECTORY_FTP_URL", "ftp://localhost:2121")

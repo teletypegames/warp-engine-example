@@ -24,12 +24,15 @@ end
 GAMES = [
   { name: "starhop", title: "Star Hop", platform: "love", version: "1.0.0", category: "arcade",
     color: [ 250, 204, 21 ], background: "#0b1026", highlighted: true,
+    tags: { origin: "original", content: "ai_generated" },
     desc: "Hop from star to star before the night runs out." },
   { name: "pixel-garden", title: "Pixel Garden", platform: "phaser", version: "0.3.0", category: "puzzle",
     color: [ 74, 222, 128 ], background: "#10291a", highlighted: false,
+    tags: { origin: "original", content: "ai_generated" },
     desc: "Grow a garden one pixel at a time." },
   { name: "retro-racer", title: "Retro Racer", platform: "love", version: "2.1.0", category: "racing",
     color: [ 248, 113, 113 ], background: "#2a0f12", highlighted: false,
+    tags: { origin: "original", content: "ai_generated" },
     desc: "Eight-bit laps on a neon track." }
 ].freeze
 
@@ -81,7 +84,7 @@ GAMES.each do |game|
   directory = WarpEngine::Catalog::ReleaseLayout.directory(game[:name], game[:version])
   folder = File.join(WarpEngine.config.file_container_path, directory)
   FileUtils.mkdir_p(folder)
-  metadata = game.slice(:name, :title, :desc, :category).merge(author: "WarpEngine Example", license: "MIT")
+  metadata = game.slice(:name, :title, :desc, :category, :tags).merge(author: "WarpEngine Example", license: "MIT")
   File.write(File.join(folder, "#{base}.metadata.json"), JSON.pretty_generate(metadata))
   write_zip(File.join(folder, "#{base}.html.zip"), "index.html" => game_html(game))
   write_zip(File.join(folder, "#{base}-win-x64.zip"), "README.txt" => "#{game[:title]} #{game[:version]} for Windows\n")
