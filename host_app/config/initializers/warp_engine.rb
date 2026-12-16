@@ -2,7 +2,7 @@ REGISTRY = ENV.fetch("WARP_REGISTRY", "git.teletypegames.org/build")
 TOOLING_HOST = ENV.fetch("WARP_TOOLING_HOST", "https://git.teletypegames.org")
 IMAGES = ENV.fetch("WARP_IMAGES", "2026.11.24")
 
-TOOLS_IMAGE = "#{REGISTRY}/ci-tools@sha256:36b728000904d5e7b91eba12d7008223390fbe07ab3b5290a3d150984f238d5f".freeze
+TOOLS_IMAGE = "#{REGISTRY}/ci-tools@sha256:590edbbcea8c0e5dc4fc6357eee93caaea71010665e7c159f0a8b3d82571ff44".freeze
 COMMODORE_PLAYER = "#{REGISTRY}/commodore-player:#{IMAGES}".freeze
 
 BUILDERS = {
