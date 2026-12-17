@@ -10,10 +10,11 @@ gem "sprockets-rails"
 gem "sassc-rails"
 gem "rexml"
 
-if ENV["WARP_ENGINE_PATH"].to_s.empty?
-  source "https://git.teletypegames.org/api/packages/engines/rubygems" do
-    gem "warp_engine", ENV.fetch("WARP_ENGINE_VERSION", "~> 11.6")
-  end
-else
-  gem "warp_engine", path: ENV["WARP_ENGINE_PATH"]
+engine_path = ENV["WARP_ENGINE_PATH"].to_s
+
+source "https://git.teletypegames.org/api/packages/engines/rubygems" do
+  gem "hailing_frequencies"
+  gem "warp_engine", ENV.fetch("WARP_ENGINE_VERSION", "~> 15.0") if engine_path.empty?
 end
+
+gem "warp_engine", path: engine_path unless engine_path.empty?

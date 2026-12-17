@@ -85,8 +85,11 @@ platform: phaser
 
 The game's `we.metadata.json` (`name`, `title`, `author`, `desc`, `category`, `version`, …) may
 also hold `tags`: the named tags this catalog declares in
-`host_app/config/initializers/warp_engine.rb`, `origin` (`original` or `adaptation`) and
-`content` (`ai_generated`, `ai_assisted` or `handwritten`):
+`host_app/config/initializers/warp_engine.rb`, `origin` (`original` or `adaptation`),
+`content` (`ai_generated`, `ai_assisted` or `handwritten`) and `genre` (`arcade`, `puzzle` or
+`racing`). The `category` is a closed list as well: the engine's `game`, `tool` and `app`, and
+`store` for the stores imported from another catalog; a value the catalog does not declare is
+left out.
 
 ```json
 "tags": { "origin": "original", "content": "ai_generated" }
@@ -94,7 +97,8 @@ also hold `tags`: the named tags this catalog declares in
 
 A tag left out keeps its catalog value; one the catalog does not declare is only a warning at
 publish. A TIC-80 cart says the same in its Lua header: `-- tags: origin=original, content=ai_generated`.
-The seeded demo games carry `origin=original, content=ai_generated`.
+The seeded demo games are `category=game` and carry `origin=original, content=ai_generated` and
+a genre each.
 
 The builder images, the project templates and the web shells come from
 `git.teletypegames.org` — public, no login needed; `WARP_REGISTRY` and
@@ -148,7 +152,8 @@ The generated files live in `host_app/public/stores/` (not in git). The disk ima
 
 The host takes the `warp_engine` gem from the TTG gem registry
 (`https://git.teletypegames.org/api/packages/engines/rubygems`); `WARP_ENGINE_VERSION`
-in `.env` sets the requirement (default `~> 9.14`). To run the stack against an
+in `.env` sets the requirement (default `~> 15.0`). The registry also serves the
+`hailing_frequencies` gem the engine depends on, so the Gemfile names it in the same source. To run the stack against an
 engine checkout instead — while working on the engine itself:
 
 ```sh

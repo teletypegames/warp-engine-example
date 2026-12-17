@@ -49,6 +49,19 @@ Rails.application.config.to_prepare do
 
     runtime :emulatorjs, version: "4.2.3"
 
+    tag :category, label: "Category", description: "What kind of software it is" do
+      value :game,  label: "Game",  abbr: "GAME"
+      value :tool,  label: "Tool",  abbr: "TOOL"
+      value :app,   label: "App",   abbr: "APP"
+      value :store, label: "Store", abbr: "STOR"
+    end
+
+    tag :genre, label: "Genre", description: "What kind of game it is" do
+      value :arcade, label: "Arcade", abbr: "ARC"
+      value :puzzle, label: "Puzzle", abbr: "PUZ"
+      value :racing, label: "Racing", abbr: "RACE"
+    end
+
     tag :origin, label: "Origin", description: "Is the game an original idea or an adaptation of someone else's work?" do
       value :original,   label: "Original idea", badge_label: "Original",   abbr: "ORIG"
       value :adaptation, label: "Adaptation",    badge_label: "Adaptation", abbr: "ADPT"
@@ -59,7 +72,6 @@ Rails.application.config.to_prepare do
       value :ai_assisted,  label: "AI-assisted content",  badge_label: "AI-assisted",  abbr: "AI/H", badge: "ai"
       value :handwritten,  label: "Handwritten content",  badge_label: "Handmade",     abbr: "HAND", badge: "hand"
     end
-
 
     directory_http = ENV.fetch("DIRECTORY_HTTP_URL", "http://localhost:8090")
     directory_ftp = ENV.fetch("DIRECTORY_FTP_URL", "ftp://localhost:2121")

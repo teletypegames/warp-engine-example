@@ -22,17 +22,17 @@ if (secret = ENV["UPDATE_SECRET"].presence)
 end
 
 GAMES = [
-  { name: "starhop", title: "Star Hop", platform: "love", version: "1.0.0", category: "arcade",
+  { name: "starhop", title: "Star Hop", platform: "love", version: "1.0.0", category: "game",
     color: [ 250, 204, 21 ], background: "#0b1026", highlighted: true,
-    tags: { origin: "original", content: "ai_generated" },
+    tags: { origin: "original", content: "ai_generated", genre: "arcade" },
     desc: "Hop from star to star before the night runs out." },
-  { name: "pixel-garden", title: "Pixel Garden", platform: "phaser", version: "0.3.0", category: "puzzle",
+  { name: "pixel-garden", title: "Pixel Garden", platform: "phaser", version: "0.3.0", category: "game",
     color: [ 74, 222, 128 ], background: "#10291a", highlighted: false,
-    tags: { origin: "original", content: "ai_generated" },
+    tags: { origin: "original", content: "ai_generated", genre: "puzzle" },
     desc: "Grow a garden one pixel at a time." },
-  { name: "retro-racer", title: "Retro Racer", platform: "love", version: "2.1.0", category: "racing",
+  { name: "retro-racer", title: "Retro Racer", platform: "love", version: "2.1.0", category: "game",
     color: [ 248, 113, 113 ], background: "#2a0f12", highlighted: false,
-    tags: { origin: "original", content: "ai_generated" },
+    tags: { origin: "original", content: "ai_generated", genre: "racing" },
     desc: "Eight-bit laps on a neon track." }
 ].freeze
 
