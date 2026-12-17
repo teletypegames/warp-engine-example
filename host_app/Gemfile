@@ -8,6 +8,7 @@ gem "activeadmin", "~> 3.5"
 gem "devise"
 gem "sprockets-rails"
 gem "sassc-rails"
+gem "rexml"
 
 if ENV["WARP_ENGINE_PATH"].to_s.empty?
   source "https://git.teletypegames.org/api/packages/engines/rubygems" do
