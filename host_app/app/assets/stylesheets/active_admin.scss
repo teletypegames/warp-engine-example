@@ -1,2 +1,6 @@
 @import "active_admin/mixins";
 @import "active_admin/base";
+
+.image-preview { object-fit: contain; }
+.image-preview--row { max-height: 60px; max-width: 120px; }
+.image-preview--page { max-height: 300px; max-width: 100%; }

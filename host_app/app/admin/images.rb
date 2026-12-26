@@ -8,7 +8,7 @@ ActiveAdmin.register Image do
     id_column
     column :original_filename
     column :content_type
-    column(:preview) { |img| image_tag(img.url, style: "max-height:60px;max-width:120px;object-fit:contain;") }
+    column(:preview) { |img| image_tag(img.url, class: "image-preview image-preview--row") }
     column :created_at
     actions
   end
@@ -21,7 +21,7 @@ ActiveAdmin.register Image do
       row :id
       row :original_filename
       row :content_type
-      row(:preview) { |img| image_tag(img.url, style: "max-height:300px;max-width:100%;object-fit:contain;") }
+      row(:preview) { |img| image_tag(img.url, class: "image-preview image-preview--page") }
       row :created_at
     end
   end

@@ -1,6 +1,6 @@
 class Image < ApplicationRecord
   def self.upload_path
-    ENV.fetch("IMAGE_CONTAINER_PATH", "/images")
+    Rails.configuration.x.image_container_path
   end
 
   has_many :software_images, class_name: "WarpEngine::Catalog::SoftwareImage", dependent: :restrict_with_error

@@ -20,5 +20,7 @@ module HostApp
     config.active_record.default_timezone = :utc
 
     config.hosts.clear
+
+    config.x.image_container_path = ENV.fetch("IMAGE_CONTAINER_PATH", "/images")
   end
 end
