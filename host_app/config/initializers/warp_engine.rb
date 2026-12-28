@@ -27,15 +27,15 @@ WEB_SHELLS = {
 
 TOOLING = {
   tic80:      { template: "build/tic80-tools" },
-  ebitengine: { template: "build/ebitengine-tools", demo: "demos/ebitengine-demo" },
+  ebitengine: { template: "build/ebitengine-tools" },
   love:       { template: "build/love-tools",       demo: "demos/love-demo" },
   c64:        { template: "build/c64-tools" },
-  plus4:      { template: "build/plus4-build",      demo: "demos/plus4-demo" },
+  plus4:      { template: "build/plus4-build" },
   godot:      { template: "build/godot-tools",      demo: "demos/pong" },
-  phaser:     { template: "build/phaser-tools",     demo: "demos/phaser-demo" },
+  phaser:     { template: "build/phaser-tools" },
   dos:        { template: "build/dos-tools" },
   electron:   { template: "build/electron-tools",   demo: "stores/we-desktop" },
-  golang:     { template: "build/golang-tools",     demo: "demos/gio-demo" }
+  golang:     { template: "build/golang-tools" }
 }.freeze
 
 Rails.application.config.to_prepare do
